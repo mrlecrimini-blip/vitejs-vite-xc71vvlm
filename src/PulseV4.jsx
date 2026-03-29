@@ -23,9 +23,9 @@ const THEMES = [
 ];
 
 const LEVELS = [
-  { n:1,  label:"AWAKENING", target:8,   interval:1350, maxActive:1, speedMult:1.05 },
-  { n:2,  label:"RISING",    target:20,  interval:1100, maxActive:2, speedMult:1.35 },
-  { n:3,  label:"SURGE",     target:38,  interval:940,  maxActive:2, speedMult:1.65 },
+  { n:1,  label:"AWAKENING", target:8,   interval:1600, maxActive:1, speedMult:0.65 },
+  { n:2,  label:"RISING",    target:20,  interval:1250, maxActive:2, speedMult:0.92 },
+  { n:3,  label:"SURGE",     target:38,  interval:980,  maxActive:2, speedMult:1.28 },
   { n:4,  label:"STORM",     target:60,  interval:790,  maxActive:3, speedMult:2.0  },
   { n:5,  label:"FRENZY",    target:88,  interval:670,  maxActive:3, speedMult:2.4  },
   { n:6,  label:"CHAOS",     target:122, interval:570,  maxActive:4, speedMult:2.85 },
@@ -222,7 +222,15 @@ export default function PulseV4() {
         hit=true; break;
       }
     }
-    if(!hit){ s.combo=0; s.missFlash=0.9; s.shakeMag=8; playMiss(); }
+    if(!hit){
+      s.combo=0; s.missFlash=0.9; s.shakeMag=8; playMiss();
+      const hasActive=s.shapes.some(sh=>!sh.hit&&!sh.missed);
+      if(hasActive){
+        s.lives--;
+        burst(CX,CY,{fill:"#FF2D55",glow:"#FF2D55"},10,4);
+        if(s.lives<=0){s.phase="gameover";s.deathT=0;playGameOver();}
+      }
+    }
   }, []);
 
   // ─── INIT GAME ────────────────────────────────────────────────────────────
